@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudyBud</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 StudyBud Planner</h1>
+
+        <form action="/result" method="POST">
+            <label>Select Subject:</label>
+            <select name="subject" required>
+                {% for sub in subjects %}
+                <option value="{{ sub }}">{{ sub }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Enter Chapter:</label>
+            <input type="text" name="chapter" required>
+
+            <label>Available Study Hours:</label>
+            <input type="number" name="hours" required>
+
+            <button type="submit">Generate Plan</button>
+        </form>
+    </div>
+</body>
+</html>
